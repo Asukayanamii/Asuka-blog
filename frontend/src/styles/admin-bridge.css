@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Element Plus & Legacy Admin Theme Bridge
+   Replaces ~300 lines of old dark-mode overrides by mapping --el-* to tokens
+   ========================================================================== */
+
+html[data-theme='dark'] {
+  --el-color-primary: var(--eva-red);
+  --el-color-primary-light-3: var(--eva-orange);
+  --el-color-primary-dark-2: var(--eva-red-deep);
+  --el-bg-color: var(--bg-surface);
+  --el-bg-color-page: var(--bg-void);
+  --el-bg-color-overlay: var(--bg-elevated);
+  --el-fill-color: #211b24;
+  --el-fill-color-light: #1b161e;
+  --el-fill-color-lighter: #28202c;
+  --el-fill-color-blank: var(--bg-surface);
+  --el-text-color-primary: var(--ink-primary);
+  --el-text-color-regular: #d4cbd4;
+  --el-text-color-secondary: var(--ink-secondary);
+  --el-text-color-placeholder: var(--ink-muted);
+  --el-border-color: rgba(244, 239, 234, 0.16);
+  --el-border-color-light: rgba(244, 239, 234, 0.12);
+  --el-border-color-lighter: rgba(244, 239, 234, 0.08);
+  --el-mask-color: rgba(11, 9, 12, 0.75);
+}
+
+html[data-theme='light'] {
+  --el-color-primary: var(--eva-red);
+  --el-color-primary-light-3: var(--eva-orange);
+  --el-color-primary-dark-2: var(--eva-red-deep);
+  --el-bg-color: var(--bg-surface);
+  --el-bg-color-page: var(--bg-void);
+  --el-bg-color-overlay: var(--bg-elevated);
+}
+
+html[data-theme='dark'] .login-container,
+html[data-theme='dark'] .admin-main,
+html[data-theme='dark'] .admin-main > div {
+  color: var(--ink-primary);
+  background: var(--bg-void) !important;
+}
+
+html[data-theme='dark'] .el-card,
+html[data-theme='dark'] .el-table,
+html[data-theme='dark'] .el-table tr,
+html[data-theme='dark'] .el-table th.el-table__cell,
+html[data-theme='dark'] .el-table td.el-table__cell {
+  background-color: var(--el-bg-color);
+  color: var(--el-text-color-regular);
+  border-color: var(--el-border-color);
+}

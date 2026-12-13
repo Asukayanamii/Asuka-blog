@@ -65,4 +65,13 @@
     <update id="updateContentHtml">
         UPDATE blog_article SET content_html = #{contentHtml}, update_time = update_time WHERE id = #{id}
     </update>
+
+    <select id="selectGraphNodes" resultType="com.asuka.backend.pojo.vo.ArticleGraphNodeVO">
+        SELECT a.id, a.title, a.summary, a.topic_id, t.topic_name,
+               a.create_time, a.update_time,
+               COALESCE(CHAR_LENGTH(a.content_md), 0) AS word_count
+        FROM blog_article a
+        LEFT JOIN blog_topic t ON a.topic_id = t.id
+        ORDER BY a.create_time DESC
+    </select>
 </mapper>

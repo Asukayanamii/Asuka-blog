@@ -1,26 +1,24 @@
-# AsukaBlog
+# AsukaBlog · UNIT-02 3D 技术博客与作品集
 
-基于 Vue 3 与 Spring Boot 的个人博客系统。前台提供文章阅读、专题筛选、响应式导航、夜间模式和文章目录浮窗；管理端提供文章与专题的登录后维护。
+基于 **Vue 3 + TypeScript + 原生 Three.js (GLSL) + Spring Boot 4** 的个人技术博客与求职作品集系统。前台采用 EVA 明日香二号机（`UNIT-02 // TACTICAL EDITORIAL`）双主题工业美学与单 WebGL 上下文 3D 交互体验；管理端保留完整的文章、专题与一键 HTML 刷新维护能力。
 
 在线站点：[asukayanami.top](https://asukayanami.top/)
 
-## 功能
+## 核心亮点
 
-- 文章列表按更新时间分页，并支持专题筛选
-- Markdown 在前端渲染为 HTML（md-editor-v3 + KaTeX，支持数学公式），文章详情自动生成可拖拽的目录浮窗
-- 首页、文章归档、关于页和管理端均支持日间与夜间模式，主题选择会保留
-- 后台文章与专题的新增、编辑、删除，管理端支持一键刷新所有文章的 HTML 渲染产物
-- JWT 保护 `/admin/**` 接口，前端路由守卫保护管理页面
-- Nginx 提供 SPA 路由回退与 `/api` 反向代理
-
-> 当前文章数据结构没有封面字段。首页文章卡片使用统一 Hero 图片；要让每篇文章使用独立封面，需要同时扩展数据库、管理端和文章接口。
+- **原生 Three.js + 自定义 GLSL 3D 渲染管线**：全站单一 WebGL 上下文状态机（`Unit02CoreScene` / `TacticalDriftScene` / `SubtleGridScene`）；首页展示菲涅尔红橙核心晶体、精确八边形 SDF A.T. Field 力场环与 4200 GPU 粒子，随滚动在顶点着色器中实时解构重组为由真实后端文章驱动的 **3D 知识星阵**（`InstancedMesh` 射线拾取 + 45° SVG HUD 牵引线 + 相机推进跳转）。
+- **确定性离屏生成式封面**：基于单离屏 WebGL 着色器（Domain-Warped 等高线 + 八边形印记）按文章 ID 实时显影唯一封面并缓存，彻底解决无封面字段时的视觉重复问题，无 WebGL 时无缝降级至确定性 SVG。
+- **4 档 GPU 自动降级与极致性能**：集成 `detect-gpu` 自动分级（支持 `?glTier=0..3` 与 `?perf=1` 遥测调试），`vendor-gl` 与 `shiki/core` 细粒度按需异步加载，Element Plus 严格隔离至管理端按需解析，前台首屏同步 JS 仅约 **105 KB gzip**。
+- **MAGI Dark / NERV Dossier Light 双主题**：默认黑曜战术夜视模式，支持基于 View Transitions API 的八边形脉冲换肤与 3D 材质实时色值联动。
+- **长文阅读与求职作品集**：文章详情采用 `prose.css` + Shiki 双主题按需代码高亮 + 一键复制 + Sticky 刻度目录导轨 + 顶部同步率进度条；内置 `/projects` 精选作品集与 `/about` 履历/技能/脱敏简历页。
+- **零表结构改动的后端增强**：新增 `GET /user/topics/stats`（单 SQL 消除首页 N+1 查询）与 `GET /user/articles/graph`（`CHAR_LENGTH(content_md)` 轻量节点输出）；保留 JWT 鉴权、前端 KaTeX 渲染与 Docker/Nginx 生产部署。
 
 ## 技术栈
 
-| 前端 | 后端 | 部署 |
-| --- | --- | --- |
-| Vue 3、Vue Router、Vite | Spring Boot 4、MyBatis、PageHelper | Docker Compose、Nginx、MySQL 8 |
-| Element Plus、Axios、md-editor-v3、markdown-it、KaTeX | JWT、BCrypt | Eclipse Temurin 21 JRE |
+| 前端前台 | 前端管理端 | 后端 | 部署 |
+| --- | --- | --- | --- |
+| Vue 3、TypeScript、Vite 8、Vue Router | Vue 3、Element Plus（按需隔离） | Spring Boot 4、MyBatis、PageHelper | Docker Compose、Nginx、MySQL 8 |
+| Three.js、GLSL、postprocessing、GSAP、Lenis、Shiki、detect-gpu | md-editor-v3、markdown-it、KaTeX | JWT、BCrypt、Swagger | Eclipse Temurin 21 JRE |
 
 ## 项目结构
 

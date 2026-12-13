@@ -33,6 +33,7 @@
 import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import 'element-plus/dist/index.css'
 import { User, Lock } from '@element-plus/icons-vue'
 import { adminLogin } from '@/composables/useAdmin'
 import { useTheme } from '@/composables/useTheme'

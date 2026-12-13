@@ -1,0 +1,187 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background-color: var(--bg-void);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--bg-void);
+  color: var(--ink-primary);
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Keyboard Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--eva-amber);
+  outline-offset: 3px;
+}
+
+/* Selection */
+::selection {
+  background: var(--eva-red);
+  color: var(--ink-on-red);
+}
+
+/* Skip link for keyboard accessibility */
+.skip-to-content {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.6rem 1.1rem;
+  background: var(--eva-red);
+  color: var(--ink-on-red);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-decoration: none;
+  transition: top var(--dur-micro) var(--ease-snap);
+}
+
+.skip-to-content:focus {
+  top: 1rem;
+}
+
+/* Container Utility */
+.tactical-container {
+  width: min(var(--container-max), calc(100% - var(--gutter) * 2));
+  margin-inline: auto;
+}
+
+/* 45-degree Chamfered Clip-Paths */
+.chamfer-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-sm)) 0,
+    100% var(--chamfer-sm),
+    100% 100%,
+    var(--chamfer-sm) 100%,
+    0 calc(100% - var(--chamfer-sm))
+  );
+}
+
+.chamfer-md {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-md)) 0,
+    100% var(--chamfer-md),
+    100% 100%,
+    var(--chamfer-md) 100%,
+    0 calc(100% - var(--chamfer-md))
+  );
+}
+
+.chamfer-lg {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-lg)) 0,
+    100% var(--chamfer-lg),
+    100% 100%,
+    var(--chamfer-lg) 100%,
+    0 calc(100% - var(--chamfer-lg))
+  );
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--eva-red);
+}
+
+/* View Transition: Octagonal A.T. Field Theme Pulse */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-transitioning::view-transition-new(root) {
+  z-index: 9999;
+  animation: at-field-reveal 520ms var(--ease-snap) both;
+}
+
+html.theme-transitioning::view-transition-old(root) {
+  z-index: 1;
+}
+
+@keyframes at-field-reveal {
+  0% {
+    clip-path: polygon(
+      var(--vt-x, 50%) calc(var(--vt-y, 50%) - 1px),
+      calc(var(--vt-x, 50%) + 1px) var(--vt-y, 50%),
+      var(--vt-x, 50%) calc(var(--vt-y, 50%) + 1px),
+      calc(var(--vt-x, 50%) - 1px) var(--vt-y, 50%)
+    );
+  }
+  100% {
+    clip-path: polygon(
+      calc(var(--vt-x, 50%) - 140vmax) calc(var(--vt-y, 50%) - 140vmax),
+      calc(var(--vt-x, 50%) + 140vmax) calc(var(--vt-y, 50%) - 140vmax),
+      calc(var(--vt-x, 50%) + 140vmax) calc(var(--vt-y, 50%) + 140vmax),
+      calc(var(--vt-x, 50%) - 140vmax) calc(var(--vt-y, 50%) + 140vmax)
+    );
+  }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

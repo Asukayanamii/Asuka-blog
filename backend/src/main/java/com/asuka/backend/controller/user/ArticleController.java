@@ -2,6 +2,7 @@ package com.asuka.backend.controller.user;
 
 import com.asuka.backend.pojo.dto.ArticlePageQueryDTO;
 import com.asuka.backend.pojo.vo.ArticleDetailVO;
+import com.asuka.backend.pojo.vo.ArticleGraphNodeVO;
 import com.asuka.backend.pojo.vo.ArticleListVO;
 import com.asuka.backend.result.PageResult;
 import com.asuka.backend.result.Result;
@@ -12,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 
 @RestController
 @Slf4j
@@ -39,4 +41,10 @@ public class ArticleController {
         return Result.success(detail);
     }
 
+    @GetMapping("/graph")
+    @Operation(summary = "获取文章3D知识星阵轻量节点列表")
+    public Result<List<ArticleGraphNodeVO>> getGraphNodes() {
+        log.info("获取文章3D知识星阵轻量节点列表");
+        return Result.success(articleService.listGraphNodes());
+    }
 }
