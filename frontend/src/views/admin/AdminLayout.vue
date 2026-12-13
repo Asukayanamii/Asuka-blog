@@ -57,6 +57,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import 'element-plus/dist/index.css'
 import { DataBoard, Document, Collection } from '@element-plus/icons-vue'
 import { useTheme } from '@/composables/useTheme'
 

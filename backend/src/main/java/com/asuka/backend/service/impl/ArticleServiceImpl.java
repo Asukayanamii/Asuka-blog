@@ -1,12 +1,12 @@
 package com.asuka.backend.service.impl;
 
-
 import com.asuka.backend.mapper.ArticleMapper;
 import com.asuka.backend.pojo.dto.ArticlePageQueryDTO;
 import com.asuka.backend.pojo.dto.ArticleSaveDTO;
 import com.asuka.backend.pojo.entity.Article;
 import com.asuka.backend.pojo.vo.ArticleDetailVO;
 import com.asuka.backend.pojo.vo.ArticleDetailWithMdVO;
+import com.asuka.backend.pojo.vo.ArticleGraphNodeVO;
 import com.asuka.backend.pojo.vo.ArticleListVO;
 import com.asuka.backend.pojo.vo.ArticleMarkdownRow;
 import com.asuka.backend.result.PageResult;
@@ -112,4 +112,9 @@ public class ArticleServiceImpl implements ArticleService {
         articleMapper.updateContentHtml(id, contentHtml);
     }
 
+    @Override
+    public List<ArticleGraphNodeVO> listGraphNodes() {
+        log.info("查询全部文章3D知识星阵节点");
+        return articleMapper.selectGraphNodes();
+    }
 }

@@ -1,0 +1,162 @@
+/* ==========================================================================
+   PROJECT UNIT-02 // TACTICAL EDITORIAL — Design Tokens
+   Default: MAGI Dark (Unit-02 Plug) | Alternate: NERV Dossier Light
+   ========================================================================== */
+
+:root,
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Spatial Backgrounds */
+  --bg-void: #0b090c;
+  --bg-surface: #141016;
+  --bg-elevated: #1d1720;
+  --bg-glass: rgba(14, 11, 16, 0.78);
+  --bg-code: #0f0c12;
+
+  /* Unit-02 / Asuka Langley Palette */
+  --eva-red: #e62e2d;
+  --eva-red-deep: #b81d22;
+  --eva-red-soft: rgba(230, 46, 45, 0.14);
+
+  --eva-orange: #ff6b1a;
+  --eva-orange-soft: rgba(255, 107, 26, 0.16);
+
+  --eva-amber: #ffb020;
+  --eva-amber-soft: rgba(255, 176, 32, 0.14);
+
+  --eva-green: #38e58c;
+  --eva-green-soft: rgba(56, 229, 140, 0.12);
+
+  /* Typography Ink */
+  --ink-primary: #f4efea;
+  --ink-secondary: #a89fa8;
+  --ink-muted: #6e6570;
+  --ink-on-accent: #0b090c;
+  --ink-on-red: #fffaf5;
+
+  /* Industrial Hairlines */
+  --border-hairline: rgba(244, 239, 234, 0.1);
+  --border-strong: rgba(244, 239, 234, 0.22);
+  --border-accent: rgba(230, 46, 45, 0.55);
+  --border-amber: rgba(255, 176, 32, 0.44);
+
+  /* Controlled Glow & Elevation */
+  --glow-red: 0 0 24px rgba(230, 46, 45, 0.28);
+  --glow-orange: 0 0 20px rgba(255, 107, 26, 0.24);
+  --shadow-panel: 0 14px 40px rgba(0, 0, 0, 0.48);
+
+  /* WebGL Synchronized Palette */
+  --gl-bg: #0b090c;
+  --gl-core-primary: #e62e2d;
+  --gl-core-hot: #ff6b1a;
+  --gl-core-gold: #ffb020;
+  --gl-sensor: #38e58c;
+  --gl-grid: #3b1c22;
+
+  /* Gradients */
+  --grad-unit02: linear-gradient(135deg, #e62e2d 0%, #ff6b1a 65%, #ffb020 100%);
+  --grad-progress: linear-gradient(90deg, #e62e2d 0%, #ff6b1a 55%, #ffb020 100%);
+
+  /* Legacy Variable Bridge (keeps untouched admin views working) */
+  --blog-blue: var(--eva-orange);
+  --blog-blue-deep: var(--eva-amber);
+  --blog-ink: var(--ink-primary);
+  --blog-muted: var(--ink-secondary);
+  --blog-line: var(--border-strong);
+  --blog-paper: var(--bg-surface);
+  --blog-page: var(--bg-void);
+
+  /* Typography Stack */
+  --font-display-zh: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif;
+  --font-display-en: 'Oswald', 'DIN Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type Scale */
+  --text-hero: clamp(2.15rem, 4.15vw, 3.8rem);
+  --text-h1: clamp(1.85rem, 3.2vw, 2.75rem);
+  --text-h2: clamp(1.35rem, 2.1vw, 1.75rem);
+  --text-h3: clamp(1.08rem, 1.3vw, 1.25rem);
+  --text-body: 1rem;
+  --text-prose: 1.03125rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+  --text-micro: 0.6875rem;
+
+  /* Chamfer Geometry */
+  --chamfer-sm: 6px;
+  --chamfer-md: 12px;
+  --chamfer-lg: 18px;
+
+  /* Layout Rhythm */
+  --container-max: 1240px;
+  --container-prose: 820px;
+  --nav-height: 68px;
+  --space-section: clamp(4.2rem, 7.5vw, 7rem);
+  --gutter: clamp(1rem, 3vw, 2rem);
+
+  /* Mechanical Motion */
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-tactical: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 150ms;
+  --dur-ui: 280ms;
+  --dur-reveal: 650ms;
+  --dur-scene: 1100ms;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-void: #f3efea;
+  --bg-surface: #faf8f5;
+  --bg-elevated: #ffffff;
+  --bg-glass: rgba(243, 239, 234, 0.86);
+  --bg-code: #ece6de;
+
+  --eva-red: #c91f25;
+  --eva-red-deep: #9e151a;
+  --eva-red-soft: rgba(201, 31, 37, 0.09);
+
+  --eva-orange: #d94e07;
+  --eva-orange-soft: rgba(217, 78, 7, 0.1);
+
+  --eva-amber: #a86700;
+  --eva-amber-soft: rgba(168, 103, 0, 0.1);
+
+  --eva-green: #0d8a4e;
+  --eva-green-soft: rgba(13, 138, 78, 0.1);
+
+  --ink-primary: #161215;
+  --ink-secondary: #524950;
+  --ink-muted: #7d737c;
+  --ink-on-accent: #ffffff;
+  --ink-on-red: #ffffff;
+
+  --border-hairline: rgba(22, 18, 21, 0.11);
+  --border-strong: rgba(22, 18, 21, 0.24);
+  --border-accent: rgba(201, 31, 37, 0.45);
+  --border-amber: rgba(168, 103, 0, 0.36);
+
+  --glow-red: 0 6px 20px rgba(201, 31, 37, 0.16);
+  --glow-orange: 0 6px 18px rgba(217, 78, 7, 0.14);
+  --shadow-panel: 0 12px 30px rgba(22, 18, 21, 0.09);
+
+  --gl-bg: #f3efea;
+  --gl-core-primary: #c91f25;
+  --gl-core-hot: #e05206;
+  --gl-core-gold: #cc8200;
+  --gl-sensor: #0d8a4e;
+  --gl-grid: #d4c9c2;
+
+  --grad-unit02: linear-gradient(135deg, #c91f25 0%, #d94e07 70%, #cc8200 100%);
+  --grad-progress: linear-gradient(90deg, #c91f25 0%, #d94e07 60%, #cc8200 100%);
+
+  --blog-blue: var(--eva-red);
+  --blog-blue-deep: var(--eva-red-deep);
+  --blog-ink: var(--ink-primary);
+  --blog-muted: var(--ink-secondary);
+  --blog-line: var(--border-strong);
+  --blog-paper: var(--bg-surface);
+  --blog-page: var(--bg-void);
+}

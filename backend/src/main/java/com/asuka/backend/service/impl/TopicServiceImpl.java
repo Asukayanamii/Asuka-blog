@@ -3,6 +3,7 @@ package com.asuka.backend.service.impl;
 import com.asuka.backend.mapper.TopicMapper;
 import com.asuka.backend.pojo.dto.TopicSaveDTO;
 import com.asuka.backend.pojo.entity.Topic;
+import com.asuka.backend.pojo.vo.TopicStatVO;
 import com.asuka.backend.pojo.vo.TopicVO;
 import com.asuka.backend.service.TopicService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -12,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.List;
 
 @Service
 @Slf4j
@@ -24,6 +26,11 @@ public class TopicServiceImpl implements TopicService {
     public ArrayList<TopicVO> getAll() {
         // 专题列表直接返回展示对象，避免将实体字段暴露给接口调用方。
         return topicMapper.getAll();
+    }
+
+    @Override
+    public List<TopicStatVO> getAllWithCount() {
+        return topicMapper.getAllWithCount();
     }
 
     @Override

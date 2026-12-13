@@ -20,6 +20,8 @@ public class ArticleListVO {
     private String title;
     @Schema(description = "文章总结")
     private String summary;
+    @Schema(description = "专题ID")
+    private Integer topicId;
     @Schema(description = "专题名称")
     private String topicName;
     @Schema(description = "创建时间")

@@ -4,6 +4,7 @@ import com.asuka.backend.pojo.dto.ArticlePageQueryDTO;
 import com.asuka.backend.pojo.dto.ArticleSaveDTO;
 import com.asuka.backend.pojo.vo.ArticleDetailVO;
 import com.asuka.backend.pojo.vo.ArticleDetailWithMdVO;
+import com.asuka.backend.pojo.vo.ArticleGraphNodeVO;
 import com.asuka.backend.pojo.vo.ArticleListVO;
 import com.asuka.backend.pojo.vo.ArticleMarkdownRow;
 import com.asuka.backend.result.PageResult;
@@ -35,4 +36,7 @@ public interface ArticleService {
 
     /** 仅更新文章的 HTML 渲染产物，保留 Markdown 原文不变。 */
     void updateArticleHtml(Integer id, String contentHtml);
+
+    /** 查询全部文章轻量节点信息，供首页 3D 知识星阵渲染。 */
+    List<ArticleGraphNodeVO> listGraphNodes();
 }
